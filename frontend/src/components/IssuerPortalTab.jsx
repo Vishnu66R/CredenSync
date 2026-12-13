@@ -27,6 +27,7 @@ export default function IssuerPortalTab({
   onScanComplete,
   onMintCredential,
   onNavigate,
+  onLogTelemetry,
 }) {
   const domain = DOMAIN_PRESETS[selectedDomain];
   const fileInputRef = useRef(null);
@@ -88,6 +89,11 @@ export default function IssuerPortalTab({
       setScanResult(result);
       setIsScanning(false);
       onScanComplete(result.verdict);
+      onLogTelemetry?.({
+        category: 'AI AUDIT',
+        tone: result.verdict === 'GENUINE' ? 'emerald' : 'crimson',
+        message: `${selectedDoc.name} → ${result.verdict} (${result.metrics[0].score}% seal · ${result.metrics[1].score}% typography)`,
+      });
     }, 700);
   };
 
@@ -276,91 +282,174 @@ export default function IssuerPortalTab({
             </button>
           </div>
 
-          {!scanResult && !isScanning && (
-            <div
-              className="kv-box"
-              style={{
-                padding: '28px 18px',
-                textAlign: 'center',
-                color: 'var(--text-muted)',
-              }}
-            >
-              Click <strong>Run Pre-Mint AI Audit</strong> to inspect{' '}
-              <span className="mono">{selectedDoc.name}</span> before blockchain
-              anchoring.
-            </div>
-          )}
-
-          {isScanning && (
-            <div className="alert-banner alert-cyan">
-              <RefreshCw size={18} className="spin" style={{ flexShrink: 0, marginTop: 2 }} />
-              <div>
-                <strong>Running Multi-Modal Forensic Pipeline...</strong>
-                <div style={{ fontSize: '0.8rem', marginTop: 2 }}>
-                  Inspecting seal boundary coherence, vector font kerning, and PDF
-                  metadata checksums.
+          <div className="forensics-split">
+            <div className="stack-md">
+              {!scanResult && !isScanning && (
+                <div
+                  className="kv-box"
+                  style={{
+                    padding: '28px 18px',
+                    textAlign: 'center',
+                    color: 'var(--text-muted)',
+                  }}
+                >
+                  Click <strong>Run Pre-Mint AI Audit</strong> to inspect{' '}
+                  <span className="mono">{selectedDoc.name}</span> before blockchain
+                  anchoring.
                 </div>
-              </div>
-            </div>
-          )}
+              )}
 
-          {scanResult && (
-            <div className="stack-md fade-in">
-              {scanResult.verdict === 'GENUINE' ? (
-                <div className="alert-banner alert-emerald">
-                  <CheckCircle2 size={19} style={{ flexShrink: 0, marginTop: 1 }} />
+              {isScanning && (
+                <div className="alert-banner alert-cyan">
+                  <RefreshCw size={18} className="spin" style={{ flexShrink: 0, marginTop: 2 }} />
                   <div>
-                    <strong>AUTHENTICATED BY AI GATEKEEPER</strong>
-                    <div style={{ fontSize: '0.82rem', marginTop: 2 }}>
-                      {scanResult.summary} Cleared for AES-256 encryption &amp; Polygon
-                      anchoring.
-                    </div>
-                  </div>
-                </div>
-              ) : (
-                <div className="alert-banner alert-crimson">
-                  <ShieldAlert size={19} style={{ flexShrink: 0, marginTop: 1 }} />
-                  <div>
-                    <strong>REJECTED PRE-MINT: Garbage-In Blocked</strong>
-                    <div style={{ fontSize: '0.82rem', marginTop: 2 }}>
-                      Forged document prevented from entering blockchain ledger. Minting
-                      is locked.
+                    <strong>Running Multi-Modal Forensic Pipeline...</strong>
+                    <div style={{ fontSize: '0.8rem', marginTop: 2 }}>
+                      Inspecting seal boundary coherence, vector font kerning, and PDF
+                      metadata checksums.
                     </div>
                   </div>
                 </div>
               )}
 
-              <div className="stack-sm">
-                {scanResult.metrics.map((metric) => (
-                  <div key={metric.id} className="forensic-metric-row">
-                    <div className="row-between" style={{ fontSize: '0.82rem' }}>
-                      <span style={{ fontWeight: 600, color: 'var(--text-navy)' }}>
-                        {metric.label}
-                      </span>
-                      <span
-                        className="mono"
-                        style={{
-                          fontWeight: 600,
-                          color:
-                            metric.status === 'valid'
-                              ? 'var(--valid-emerald)'
-                              : 'var(--danger-crimson)',
-                        }}
-                      >
-                        {metric.detail}
-                      </span>
+              {scanResult && (
+                <div className="stack-md fade-in">
+                  {scanResult.verdict === 'GENUINE' ? (
+                    <div className="alert-banner alert-emerald">
+                      <CheckCircle2 size={19} style={{ flexShrink: 0, marginTop: 1 }} />
+                      <div>
+                        <strong>AUTHENTICATED BY AI GATEKEEPER</strong>
+                        <div style={{ fontSize: '0.82rem', marginTop: 2 }}>
+                          {scanResult.summary} Cleared for AES-256 encryption &amp; Polygon
+                          anchoring.
+                        </div>
+                      </div>
                     </div>
-                    <div className="progress-track">
+                  ) : (
+                    <div className="alert-banner alert-crimson">
+                      <ShieldAlert size={19} style={{ flexShrink: 0, marginTop: 1 }} />
+                      <div>
+                        <strong>REJECTED PRE-MINT: Garbage-In Blocked</strong>
+                        <div style={{ fontSize: '0.82rem', marginTop: 2 }}>
+                          Forged document prevented from entering blockchain ledger. Minting
+                          is locked.
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  <div className="stack-sm">
+                    {scanResult.metrics.map((metric) => (
+                      <div key={metric.id} className="forensic-metric-row">
+                        <div className="row-between" style={{ fontSize: '0.82rem' }}>
+                          <span style={{ fontWeight: 600, color: 'var(--text-navy)' }}>
+                            {metric.label}
+                          </span>
+                          <span
+                            className="mono"
+                            style={{
+                              fontWeight: 600,
+                              color:
+                                metric.status === 'valid'
+                                  ? 'var(--valid-emerald)'
+                                  : 'var(--danger-crimson)',
+                            }}
+                          >
+                            {metric.detail}
+                          </span>
+                        </div>
+                        <div className="progress-track">
+                          <div
+                            className={`progress-fill ${metric.status}`}
+                            style={{ width: `${metric.score}%` }}
+                          />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* Visual Certificate Preview with Tamper Overlay */}
+            {(selectedDoc.presetType === 'genuine' || selectedDoc.presetType === 'forged') && (
+              <div
+                className={`cert-preview-card ${
+                  selectedDoc.presetType === 'forged' ? 'forged' : ''
+                }`}
+              >
+                <div className="row-between">
+                  <span className="kv-label">Visual Artifact Preview</span>
+                  <span
+                    className={`badge ${
+                      selectedDoc.presetType === 'forged' ? 'badge-crimson' : 'badge-teal'
+                    }`}
+                  >
+                    {selectedDoc.presetType === 'forged' ? 'Tamper Overlay' : 'Genuine Sample'}
+                  </span>
+                </div>
+
+                <div className="cert-preview-inner-border">
+                  <div className="cert-preview-header">
+                    <div className="cert-issuer-name">{domain.issuerName}</div>
+                    <span className="cert-doc-tag">{domain.shortLabel}</span>
+                  </div>
+
+                  <div className="cert-title">{domain.credentialTitle}</div>
+
+                  <div className="cert-holder-row">
+                    <span>
+                      Holder: <strong>{domain.holderName}</strong>
+                    </span>
+                    <span className="mono">{domain.holderIdNumber}</span>
+                  </div>
+
+                  {/* Score / Attribute Region */}
+                  <div className="cert-score-region">
+                    <div className="cert-score-label">{domain.privateAttributeLabel}</div>
+                    <div className="cert-score-value">{domain.privateAttributeValue}</div>
+
+                    {selectedDoc.presetType === 'forged' && (
+                      <div className="tamper-bbox" aria-label="Typography Kerning Mismatch 44%">
+                        <span className="tamper-bbox-label">
+                          Typography Kerning Mismatch · 44%
+                        </span>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Footer & Official Seal Region */}
+                  <div className="cert-footer-row">
+                    <div className="cert-meta-lines">
+                      <div>FILE: {selectedDoc.name}</div>
+                      <div>DID: {truncateMiddle(domain.issuerDid, 14, 6)}</div>
+                      <div>DATE: {domain.seededTimestamp}</div>
+                    </div>
+
+                    <div className="cert-seal-region">
                       <div
-                        className={`progress-fill ${metric.status}`}
-                        style={{ width: `${metric.score}%` }}
-                      />
+                        className={`cert-seal-badge ${
+                          selectedDoc.presetType === 'forged' ? 'forged' : ''
+                        }`}
+                      >
+                        <span>OFFICIAL</span>
+                        <span>ISSUER</span>
+                        <span>SEAL</span>
+                      </div>
+
+                      {selectedDoc.presetType === 'forged' && (
+                        <div className="tamper-bbox" aria-label="Spliced Seal Region 31%">
+                          <span className="tamper-bbox-label align-right">
+                            Spliced Seal Region · 31%
+                          </span>
+                        </div>
+                      )}
                     </div>
                   </div>
-                ))}
+                </div>
               </div>
-            </div>
-          )}
+            )}
+          </div>
         </section>
       </div>
 

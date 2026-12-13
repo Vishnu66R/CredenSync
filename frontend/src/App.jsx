@@ -5,10 +5,12 @@ import IssuerPortalTab from './components/IssuerPortalTab';
 import HolderWalletTab from './components/HolderWalletTab';
 import VerifierPortalTab from './components/VerifierPortalTab';
 import RevocationConsoleTab from './components/RevocationConsoleTab';
+import ActivityDrawer from './components/ActivityDrawer';
 import {
   INITIAL_MERKLE_ROOT,
   createInitialCredentials,
   computeNextMerkleRoot,
+  truncateMiddle,
 } from './data/mockProtocolData';
 
 export default function App() {
@@ -18,6 +20,21 @@ export default function App() {
   const [latestScanStatus, setLatestScanStatus] = useState(null);
   const [latestGeneratedProof, setLatestGeneratedProof] = useState(null);
   const [revocationMerkleRoot, setRevocationMerkleRoot] = useState(INITIAL_MERKLE_ROOT);
+  const [telemetryEntries, setTelemetryEntries] = useState([]);
+
+  const appendTelemetry = ({ category, tone = 'teal', message }) => {
+    const timestamp = new Date().toISOString().slice(11, 19) + ' UTC';
+    setTelemetryEntries((prev) => [
+      {
+        id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+        timestamp,
+        category,
+        tone,
+        message,
+      },
+      ...prev.slice(0, 49),
+    ]);
+  };
 
   const revokedIds = useMemo(() => {
     const ids = new Set();
@@ -31,6 +48,20 @@ export default function App() {
 
   const handleMintCredential = (newCred) => {
     setCredentials((prev) => [newCred, ...prev]);
+    appendTelemetry({
+      category: 'CID ANCHOR',
+      tone: 'cyan',
+      message: `${newCred.credentialId} → IPFS ${truncateMiddle(newCred.ipfsCid, 8, 6)} · Polygon Tx ${truncateMiddle(newCred.txHash, 8, 6)}`,
+    });
+  };
+
+  const handleProofGenerated = (proof) => {
+    setLatestGeneratedProof(proof);
+    appendTelemetry({
+      category: 'GROTH16 PROVE',
+      tone: 'teal',
+      message: `${proof.credentialId} · Claim "${proof.claimPredicate}" → Proof generated`,
+    });
   };
 
   const handleRevokeCredential = (credentialId) => {
@@ -46,6 +77,11 @@ export default function App() {
           : cred
       )
     );
+    appendTelemetry({
+      category: 'MERKLE REVOKE',
+      tone: 'amber',
+      message: `${credentialId} revoked · Root → ${truncateMiddle(nextRoot, 10, 8)}`,
+    });
     return nextRoot;
   };
 
@@ -80,6 +116,7 @@ export default function App() {
             onScanComplete={setLatestScanStatus}
             onMintCredential={handleMintCredential}
             onNavigate={setActiveTab}
+            onLogTelemetry={appendTelemetry}
           />
         )}
 
@@ -90,7 +127,7 @@ export default function App() {
             credentials={credentials}
             revocationMerkleRoot={revocationMerkleRoot}
             latestGeneratedProof={latestGeneratedProof}
-            onProofGenerated={setLatestGeneratedProof}
+            onProofGenerated={handleProofGenerated}
             onNavigate={setActiveTab}
           />
         )}
@@ -100,6 +137,7 @@ export default function App() {
             latestGeneratedProof={latestGeneratedProof}
             revokedIds={revokedIds}
             revocationMerkleRoot={revocationMerkleRoot}
+            onLogTelemetry={appendTelemetry}
           />
         )}
 
@@ -112,6 +150,11 @@ export default function App() {
           />
         )}
       </main>
+
+      <ActivityDrawer
+        entries={telemetryEntries}
+        onClear={() => setTelemetryEntries([])}
+      />
     </div>
   );
 }

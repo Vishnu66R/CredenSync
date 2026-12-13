@@ -15,6 +15,7 @@ export default function VerifierPortalTab({
   latestGeneratedProof,
   revokedIds,
   revocationMerkleRoot,
+  onLogTelemetry,
 }) {
   const [proofInput, setProofInput] = useState('');
   const [isVerifying, setIsVerifying] = useState(false);
@@ -79,6 +80,11 @@ export default function VerifierPortalTab({
           proofRoot: parsed.merkleRoot,
           currentRoot: revocationMerkleRoot,
         });
+        onLogTelemetry?.({
+          category: 'ZK VERIFY',
+          tone: 'crimson',
+          message: `${parsed.credentialId} → REJECTED (Revoked in Merkle Accumulator)`,
+        });
       } else {
         setVerificationResult({
           status: 'VALID',
@@ -87,6 +93,11 @@ export default function VerifierPortalTab({
           claimPredicate: parsed.claimPredicate || 'Predicate Claim',
           proofRoot: parsed.merkleRoot,
           currentRoot: revocationMerkleRoot,
+        });
+        onLogTelemetry?.({
+          category: 'ZK VERIFY',
+          tone: 'emerald',
+          message: `${parsed.credentialId} → VALID (0.34s · Merkle root verified)`,
         });
       }
       setIsVerifying(false);
