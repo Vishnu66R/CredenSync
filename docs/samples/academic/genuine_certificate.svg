@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="850" viewBox="0 0 1200 850">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="55%" stop-color="#F8FAFC" />
+      <stop offset="100%" stop-color="#F1F5F9" />
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0D9488" />
+      <stop offset="100%" stop-color="#0891B2" />
+    </linearGradient>
+    <pattern id="microGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#E2E8F0" stroke-width="0.6" opacity="0.55" />
+    </pattern>
+  </defs>
+
+  <!-- Paper Background -->
+  <rect width="1200" height="850" fill="url(#bgGrad)" />
+  <rect x="28" y="28" width="1144" height="794" fill="url(#microGrid)" />
+
+  <!-- Outer & Inner Security Frames -->
+  <rect x="28" y="28" width="1144" height="794" rx="10" fill="none" stroke="#0F172A" stroke-width="3" />
+  <rect x="40" y="40" width="1120" height="770" rx="6" fill="none" stroke="#0D9488" stroke-width="1.5" />
+  <rect x="48" y="48" width="1104" height="754" rx="4" fill="none" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="6 4" />
+
+  <!-- Top Accent Bar -->
+  <rect x="48" y="48" width="1104" height="10" fill="url(#accentGrad)" />
+
+  <!-- Corner Ornaments -->
+  <g stroke="#0D9488" stroke-width="2" fill="none">
+    <path d="M 60 88 L 60 64 L 84 64" />
+    <path d="M 1116 64 L 1140 64 L 1140 88" />
+    <path d="M 60 762 L 60 786 L 84 786" />
+    <path d="M 1116 786 L 1140 786 L 1140 762" />
+  </g>
+
+  <!-- Subtle Background Watermark -->
+  <text x="600" y="455" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="64" font-weight="800" letter-spacing="8" fill="#0D9488" opacity="0.045" transform="rotate(-18, 600, 455)">
+    AUTHENTICATED ACADEMIC RECORD
+  </text>
+
+  <!-- University Header -->
+  <g text-anchor="middle">
+    <!-- Crest Emblem -->
+    <circle cx="600" cy="112" r="28" fill="#F0FDFA" stroke="#0D9488" stroke-width="2" />
+    <polygon points="600,92 606,105 620,105 609,113 613,127 600,119 587,127 591,113 580,105 594,105" fill="#0D9488" />
+
+    <text x="600" y="170" font-family="Georgia, 'Times New Roman', serif" font-size="28" font-weight="700" letter-spacing="1.8" fill="#0F172A">
+      APJ ABDUL KALAM TECHNOLOGICAL UNIVERSITY
+    </text>
+    <text x="600" y="198" font-family="'Segoe UI', Arial, sans-serif" font-size="14" font-weight="600" letter-spacing="1.2" fill="#475569">
+      THIRUVANANTHAPURAM, KERALA · STATUTORY ACCREDITED UNIVERSITY
+    </text>
+    <line x1="250" y1="220" x2="950" y2="220" stroke="#CBD5E1" stroke-width="1.5" />
+  </g>
+
+  <!-- Certificate Title -->
+  <g text-anchor="middle">
+    <text x="600" y="264" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="3.2" fill="#0D9488">
+      OFFICIAL ACADEMIC DEGREE &amp; TRANSCRIPT CERTIFICATE
+    </text>
+    <text x="600" y="314" font-family="Georgia, 'Times New Roman', serif" font-size="34" font-weight="700" fill="#0F172A">
+      Bachelor of Technology
+    </text>
+    <text x="600" y="346" font-family="Georgia, 'Times New Roman', serif" font-size="21" font-style="italic" fill="#334155">
+      in Computer Science &amp; Engineering
+    </text>
+  </g>
+
+  <!-- Attestation Statement & Candidate Details -->
+  <g text-anchor="middle">
+    <text x="600" y="398" font-family="'Segoe UI', Arial, sans-serif" font-size="15" fill="#475569">
+      This is to certify that the Academic Senate has conferred the degree upon
+    </text>
+    <text x="600" y="450" font-family="Georgia, 'Times New Roman', serif" font-size="38" font-weight="700" fill="#0F172A">
+      Arjun Menon
+    </text>
+    <line x1="390" y1="464" x2="810" y2="464" stroke="#0D9488" stroke-width="1.5" />
+  </g>
+
+  <!-- Structured Academic Record Box -->
+  <rect x="130" y="492" width="940" height="122" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
+  <line x1="443" y1="508" x2="443" y2="598" stroke="#E2E8F0" stroke-width="1.5" />
+  <line x1="756" y1="508" x2="756" y2="598" stroke="#E2E8F0" stroke-width="1.5" />
+
+  <!-- Column 1: Student ID -->
+  <g text-anchor="middle">
+    <text x="286" y="528" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2" fill="#64748B">
+      STUDENT REGISTRATION ID
+    </text>
+    <text x="286" y="566" font-family="'Courier New', monospace" font-size="24" font-weight="700" fill="#0F172A">
+      KTU22CS041
+    </text>
+    <text x="286" y="592" font-family="'Segoe UI', Arial, sans-serif" font-size="12" fill="#475569">
+      Cohort 2022 – 2026
+    </text>
+  </g>
+
+  <!-- Column 2: Standing -->
+  <g text-anchor="middle">
+    <text x="600" y="528" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2" fill="#64748B">
+      ACADEMIC CLASSIFICATION
+    </text>
+    <text x="600" y="564" font-family="'Segoe UI', Arial, sans-serif" font-size="19" font-weight="700" fill="#0F172A">
+      First Class with Distinction
+    </text>
+    <text x="600" y="592" font-family="'Segoe UI', Arial, sans-serif" font-size="12" fill="#059669" font-weight="600">
+      Degree Status: Conferred &amp; Verified
+    </text>
+  </g>
+
+  <!-- Column 3: CGPA Score Area -->
+  <g text-anchor="middle">
+    <text x="913" y="528" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2" fill="#64748B">
+      CUMULATIVE GPA
+    </text>
+    <text x="913" y="568" font-family="'Segoe UI', Arial, sans-serif" font-size="28" font-weight="800" fill="#0F172A">
+      CGPA: 8.74
+    </text>
+    <text x="913" y="592" font-family="'Segoe UI', Arial, sans-serif" font-size="12" fill="#475569">
+      Scale: 10.00 Points
+    </text>
+  </g>
+
+  <!-- Footer: Signatures & Aligned Official Seal -->
+  <g>
+    <!-- Signature 1 -->
+    <path d="M 145 706 C 165 684, 185 718, 210 694 C 228 678, 244 712, 272 698" fill="none" stroke="#1E293B" stroke-width="2" stroke-linecap="round" />
+    <line x1="130" y1="720" x2="310" y2="720" stroke="#64748B" stroke-width="1.2" />
+    <text x="220" y="738" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">
+      Controller of Examinations
+    </text>
+
+    <!-- Signature 2 -->
+    <path d="M 415 704 C 435 688, 455 715, 480 695 C 498 682, 514 710, 540 696" fill="none" stroke="#1E293B" stroke-width="2" stroke-linecap="round" />
+    <line x1="395" y1="720" x2="575" y2="720" stroke="#64748B" stroke-width="1.2" />
+    <text x="485" y="738" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">
+      University Registrar
+    </text>
+
+    <!-- Metadata / Ledger Info -->
+    <text x="130" y="776" font-family="'Courier New', monospace" font-size="11" fill="#64748B">
+      ISSUER DID: did:polygon:0xA109f3c84B219dE0a418C27b194E82 · ISSUED: 2026-06-15 UTC · SHA256: 9f84c2e1b7a03d44
+    </text>
+  </g>
+
+  <!-- Aligned Official Circular Seal (0 deg rotation, centered cleanly) -->
+  <g transform="translate(975, 702)">
+    <circle cx="0" cy="0" r="64" fill="#F0FDFA" stroke="#0D9488" stroke-width="3" />
+    <circle cx="0" cy="0" r="54" fill="none" stroke="#0D9488" stroke-width="1.2" stroke-dasharray="3 2" />
+    <circle cx="0" cy="0" r="36" fill="none" stroke="#0D9488" stroke-width="1.5" />
+    <polygon points="0,-20 5,-6 19,-6 8,3 12,17 0,9 -12,17 -8,3 -19,-6 -5,-6" fill="#0D9488" opacity="0.9" />
+    <text x="0" y="-41" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="8.5" font-weight="800" letter-spacing="1.4" fill="#0F766E">
+      KTU OFFICIAL SEAL
+    </text>
+    <text x="0" y="48" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="8" font-weight="800" letter-spacing="1.2" fill="#0F766E">
+      VERIFIED · 2026
+    </text>
+  </g>
+</svg>
